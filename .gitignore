@@ -41,3 +41,18 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Dependencias
+node_modules/
+dist/
+.venv/
+.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+Docker Desktop.log
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,14 @@
+<form (ngSubmit)="addTask()" class="todo-form">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Nueva tarea</mat-label>
+    <input
+      matInput
+      [(ngModel)]="newTask"
+      name="task"
+      placeholder="Escribe una tarea..."
+      required
+    />
+  </mat-form-field>
+
+  <button mat-flat-button color="primary" type="submit">Agregar</button>
+</form>

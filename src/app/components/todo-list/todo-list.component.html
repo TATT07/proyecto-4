@@ -1,0 +1,61 @@
+<div class="main-wrapper">
+  <div class="glass-card">
+    <h1 class="title">✨ ToDo App – Proyecto 4</h1>
+
+    <div class="input-row">
+      <input
+        type="text"
+        placeholder="Escribe una nueva tarea..."
+        [(ngModel)]="newTask"
+        class="input-box"
+        (keyup.enter)="addTask(newTask)"
+      />
+      <button (click)="addTask(newTask)" class="btn-add">Agregar</button>
+    </div>
+
+    <div class="task-list" *ngIf="todos.length > 0; else empty">
+      <div
+        class="task-item"
+        *ngFor="let todo of todos"
+        [@fadeSlide]
+        [class.completed]="todo.completed"
+      >
+        <label class="checkbox-wrapper">
+          <input
+            type="checkbox"
+            [(ngModel)]="todo.completed"
+            (change)="toggle(todo)"
+          />
+        </label>
+
+        <span
+          *ngIf="!todo.editing"
+          class="task-text"
+          (dblclick)="enableEdit(todo)"
+          >{{ todo.title }}</span
+        >
+        <input
+          *ngIf="todo.editing"
+          type="text"
+          [(ngModel)]="todo.title"
+          (blur)="saveEdit(todo)"
+          (keyup.enter)="saveEdit(todo)"
+          class="edit-input"
+        />
+
+        <div class="actions">
+          <button class="edit-btn" (click)="enableEdit(todo)">
+            <i class="material-icons">edit</i>
+          </button>
+          <button class="delete-btn" (click)="delete(todo)">
+            <i class="material-icons">delete</i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #empty>
+      <p class="no-tasks">💡 No hay tareas aún. ¡Agrega la primera!</p>
+    </ng-template>
+  </div>
+</div>

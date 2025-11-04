@@ -1,0 +1,9 @@
+.todo-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.full-width {
+  flex: 1;
+}
